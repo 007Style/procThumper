@@ -1,0 +1,65 @@
+# procThumper — .gitignore
+# Standard Python ignores + project-specific additions
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+*.egg-link
+*.pth
+.Python
+pip-wheel-metadata/
+share/python-wheels/
+
+# ---------------------------------------------------------------------------
+# Virtual environments
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# ---------------------------------------------------------------------------
+# PyInstaller build artefacts
+# ---------------------------------------------------------------------------
+dist/
+build/__pycache__/
+*.spec.bak
+
+# ---------------------------------------------------------------------------
+# ONNX model (large binary — download separately; see README.md)
+# ---------------------------------------------------------------------------
+# The model MUST be downloaded manually before running or building:
+#   curl -L -o assets/model/mobilenetv2.onnx \
+#     https://github.com/onnx/models/raw/main/validated/vision/classification/mobilenet/model/mobilenetv2-12.onnx
+#
+# To intentionally commit the model (e.g. private fork), remove the line below:
+assets/model/*.onnx
+
+# ---------------------------------------------------------------------------
+# IDEs & editors
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------------------
+# Test & coverage
+# ---------------------------------------------------------------------------
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+build/.work/

@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "procthumper"
+version = "1.0.0"
+description = "Cross-platform CPU / GPU / AI stress-test tool with a live dark-themed Qt UI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+dependencies = [
+    # Core — all platforms
+    "PyQt6>=6.6",
+    "pyqtgraph>=0.13",
+    "numpy>=1.24",
+    "psutil>=5.9",
+    "onnxruntime>=1.17",
+    "pyinstaller>=6.0",
+    # GPU compute — Windows and Linux only
+    # macOS users install metalcompute (see optional-dependencies below)
+    "pyopencl>=2023.1 ; sys_platform != 'darwin'",
+    # NVIDIA telemetry — Windows and Linux only (optional but listed for resolution)
+    "pynvml>=11.0 ; sys_platform != 'darwin'",
+]
+
+[project.optional-dependencies]
+# macOS GPU compute backend
+macos = [
+    "metalcompute>=0.3",
+]
+# Windows-only extras (install manually: pip install wmi pyinstaller-hooks-contrib)
+# wmi is not listed here because it fails to install on non-Windows; install it
+# manually on Windows with:  pip install wmi pyinstaller-hooks-contrib
+windows = [
+    "pyinstaller-hooks-contrib",
+]
+# Convenience meta-extra pulling in all dev/test tools
+dev = [
+    "pytest>=7",
+    "pytest-env>=1.0",
+]
+
+[project.scripts]
+procthumper = "procthumper.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Run headlessly — no display server needed
+env = ["QT_QPA_PLATFORM=offscreen"]
+# Show short tracebacks; -v for verbose output
+addopts = "-v --tb=short"
