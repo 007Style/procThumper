@@ -13,7 +13,7 @@
 ::   • Python 3.10+  with a .venv already set up:
 ::       python -m venv .venv
 ::       .venv\Scripts\activate
-::       pip install -e .[windows]
+::       pip install -e .[windows,build]
 ::       pip install wmi          (optional — Windows sensor data)
 ::   • Visual C++ Redistributable (required by PyQt6 / onnxruntime)
 ::   • OpenCL driver for GPU stress (any GPU vendor)
@@ -31,7 +31,7 @@ if exist ".venv\Scripts\activate.bat" (
     call venv\Scripts\activate.bat
 ) else (
     echo ERROR: No virtual environment found.
-    echo Create one with:  python -m venv .venv ^&^& pip install -e .[windows]
+    echo Create one with:  python -m venv .venv ^&^& pip install -e .[windows,build]
     exit /b 1
 )
 

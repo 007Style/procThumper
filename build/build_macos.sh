@@ -11,7 +11,7 @@ elif [ -d "venv" ]; then
     source venv/bin/activate
 else
     echo "ERROR: No virtual environment found."
-    echo "Create one with: python3 -m venv .venv && pip install -e '.[macos]'"
+    echo "Create one with: python3 -m venv .venv && pip install -e '.[macos,build]'"
     exit 1
 fi
 

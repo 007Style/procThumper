@@ -26,7 +26,7 @@ datas += collect_data_files("pyqtgraph")
 datas += collect_data_files("onnxruntime")
 
 # Bundle the ONNX model
-model_path = os.path.join(PROJECT_ROOT, "assets", "model", "mobilenetv2.onnx")
+model_path = os.path.join(PROJECT_ROOT, "src", "procthumper", "assets", "model", "mobilenetv2.onnx")
 if os.path.exists(model_path):
     datas += [(model_path, os.path.join("assets", "model"))]
 

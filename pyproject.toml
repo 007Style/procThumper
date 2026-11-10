@@ -9,6 +9,16 @@ description = "Cross-platform CPU / GPU / AI stress-test tool with a live dark-t
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
+keywords = ["stress-test", "benchmark", "cpu", "gpu", "npu", "onnx", "qt", "hardware"]
+classifiers = [
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: System :: Benchmark",
+    "Topic :: System :: Hardware",
+]
 
 dependencies = [
     # Core — all platforms
@@ -17,7 +27,6 @@ dependencies = [
     "numpy>=1.24",
     "psutil>=5.9",
     "onnxruntime>=1.17",
-    "pyinstaller>=6.0",
     # GPU compute — Windows and Linux only
     # macOS users install metalcompute (see optional-dependencies below)
     "pyopencl>=2023.1 ; sys_platform != 'darwin'",
@@ -26,6 +35,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Build standalone executables (see build/ scripts)
+build = [
+    "pyinstaller>=6.0",
+]
 # macOS GPU compute backend
 macos = [
     "metalcompute>=0.3",
@@ -45,11 +58,19 @@ dev = [
 [project.scripts]
 procthumper = "procthumper.main:main"
 
+[project.urls]
+Homepage = "https://github.com/007Style/procThumper"
+Source = "https://github.com/007Style/procThumper"
+Issues = "https://github.com/007Style/procThumper/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-dir]
 "" = "src"
+
+[tool.setuptools.package-data]
+procthumper = ["assets/model/*.onnx"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

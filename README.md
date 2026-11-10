@@ -126,6 +126,24 @@ Tiles unavailable on the current platform **hide themselves** after 5 s.
 
 ## 🚀 Quick Start
 
+### Install with pipx (recommended)
+
+```bash
+pipx install procthumper
+procthumper
+```
+
+pipx gives procThumper its own isolated environment and puts a `procthumper` command on your `PATH`.
+The MobileNetV2 model is bundled in the package, so there is nothing else to download.
+
+```bash
+pipx install "procthumper[macos]"   # 🍎 macOS GPU compute (metalcompute)
+pipx upgrade procthumper
+pipx uninstall procthumper
+```
+
+If `procthumper: command not found`, run `pipx ensurepath` and open a new terminal.
+
 ### Run from source
 
 ```bash
@@ -145,7 +163,7 @@ pip install -e ".[windows]"        # 🪟 Windows  (+ pip install wmi  for senso
 pip install -e .                   # 🐧 Linux
 
 # 4. Download the AI model (one-time, ~14 MB)
-curl -L -o assets/model/mobilenetv2.onnx \
+curl -L -o src/procthumper/assets/model/mobilenetv2.onnx \
   https://github.com/onnx/models/raw/main/validated/vision/classification/mobilenet/model/mobilenetv2-12.onnx
 
 # 5. Launch 🔥
